@@ -31,3 +31,4 @@ dependencyResolutionManagement {
 rootProject.name = "janus-ui"
 
 include(":example")
+include(":example:androidApp")

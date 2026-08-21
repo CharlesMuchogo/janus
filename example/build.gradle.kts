@@ -2,13 +2,17 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("multiplatform")
-    id("com.android.application")
+    id("com.android.kotlin.multiplatform.library")
     id("org.jetbrains.compose")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 kotlin {
-    androidTarget {
+    androidLibrary {
+        namespace = "dev.janus.ui.example.shared"
+        compileSdk = 37
+        minSdk = 24
+
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
@@ -32,28 +36,5 @@ kotlin {
             implementation(compose.material3)
             implementation(compose.ui)
         }
-
-        androidMain.dependencies {
-            implementation(compose.preview)
-            implementation("androidx.activity:activity-compose:1.11.0")
-        }
-    }
-}
-
-android {
-    namespace = "dev.janus.ui.example"
-    compileSdk = 37
-
-    defaultConfig {
-        applicationId = "dev.janus.ui.example"
-        minSdk = 24
-        targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
     }
 }
