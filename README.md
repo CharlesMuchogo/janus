@@ -27,7 +27,7 @@ Then add the dependency.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.CharlesMuchogo:janus:v1.2.2")
+            implementation("com.github.CharlesMuchogo.janus:janus-ui:v1.2.2")
         }
     }
 }
@@ -186,7 +186,7 @@ To export janus-ui to Swift, add it as an `api` dependency and `export` it from 
 ```kotlin
 iosTarget.binaries.framework {
     baseName = "ComposeApp"
-    export("com.github.CharlesMuchogo:janus:v1.2.2")
+    export("com.github.CharlesMuchogo.janus:janus-ui:v1.2.2")
 }
 ```
 
