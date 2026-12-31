@@ -117,4 +117,24 @@ object NativeComponentRenderers {
     var appCheckBox: AppCheckBoxRenderer? = null
     var appBasicAlertDialog: AppBasicAlertDialogRenderer? = null
     var appSearchBar: AppSearchBarRenderer? = null
+    var appCircularProgressIndicator: AppCircularProgressIndicatorRenderer? = null
+    var appDropDown: AppDropDownRenderer? = null
+    var appEmptyScreen: AppEmptyScreenRenderer? = null
+    var appErrorScreen: AppErrorScreenRenderer? = null
+    var appFilterChip: AppFilterChipRenderer? = null
+    var appKeyboard: AppKeyboardRenderer? = null
+    var appListLoading: AppListLoadingRenderer? = null
+    var appCodeTextField: AppCodeTextFieldRenderer? = null
+    var appLabeledValue: AppLabeledValueRenderer? = null
+    var appBackButton: AppBackButtonRenderer? = null
+    var appTitle: AppTitleRenderer? = null
+    var appNumberedListItem: AppNumberedListItemRenderer? = null
+    var appProgressCircle: AppProgressCircleRenderer? = null
+    var appLargeTextField: AppLargeTextFieldRenderer? = null
+    var appIconTile: AppIconTileRenderer? = null
+    var appStatusBadge: AppStatusBadgeRenderer? = null
+    var appDivider: AppDividerRenderer? = null
+    var appPromptCard: AppPromptCardRenderer? = null
+    var appSnackbar: AppSnackbarRenderer? = null
+    var appActionSheet: AppActionSheetRenderer? = null
 }

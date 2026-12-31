@@ -23,6 +23,26 @@ final class NativeAppTextFieldLogicTests: XCTestCase {
         XCTAssertFalse(NativeAppTextFieldLogic.isSecure(keyboardTypeKey: "number"))
     }
 
+    func testEmailAndPasswordFieldsAreCredentials() {
+        XCTAssertTrue(NativeAppTextFieldLogic.isCredential(keyboardTypeKey: "email"))
+        XCTAssertTrue(NativeAppTextFieldLogic.isCredential(keyboardTypeKey: "password"))
+        XCTAssertTrue(NativeAppTextFieldLogic.isCredential(keyboardTypeKey: "numberPassword"))
+    }
+
+    func testOtherFieldsAreNotCredentials() {
+        XCTAssertFalse(NativeAppTextFieldLogic.isCredential(keyboardTypeKey: "text"))
+        XCTAssertFalse(NativeAppTextFieldLogic.isCredential(keyboardTypeKey: "phone"))
+        XCTAssertFalse(NativeAppTextFieldLogic.isCredential(keyboardTypeKey: "number"))
+    }
+
+    func testTextContentTypeEnablesAutoFill() {
+        XCTAssertEqual(NativeAppTextFieldLogic.textContentType(for: "email"), .emailAddress)
+        XCTAssertEqual(NativeAppTextFieldLogic.textContentType(for: "password"), .password)
+        XCTAssertEqual(NativeAppTextFieldLogic.textContentType(for: "numberPassword"), .password)
+        XCTAssertEqual(NativeAppTextFieldLogic.textContentType(for: "phone"), .telephoneNumber)
+        XCTAssertNil(NativeAppTextFieldLogic.textContentType(for: "text"))
+    }
+
     func testIconSystemNames() {
         XCTAssertEqual(NativeAppTextFieldIcon.email.systemName, "envelope")
         XCTAssertEqual(NativeAppTextFieldIcon.lock.systemName, "lock")

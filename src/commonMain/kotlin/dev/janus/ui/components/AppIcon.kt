@@ -1,0 +1,28 @@
+package dev.janus.ui.components
+
+enum class AppIcon {
+    ADD,
+    ARROW_BACK,
+    BANK,
+    CAMERA,
+    CHECK_CIRCLE,
+    CLOSE,
+    CREDIT_CARD,
+    DELETE,
+    DOCUMENT,
+    EMAIL,
+    ERROR,
+    INFO,
+    LOCK,
+    NOTIFICATIONS,
+    PERSON,
+    PHONE,
+    PHOTO,
+    SCHEDULE,
+    SEARCH,
+    SEND,
+    SETTINGS,
+    VERIFIED,
+    WALLET,
+    WARNING,
+}

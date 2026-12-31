@@ -35,6 +35,19 @@ public enum NativeAppTextFieldLogic {
     public static func isSecure(keyboardTypeKey: String) -> Bool {
         keyboardTypeKey == "password" || keyboardTypeKey == "numberPassword"
     }
+
+    public static func isCredential(keyboardTypeKey: String) -> Bool {
+        keyboardTypeKey == "email" || isSecure(keyboardTypeKey: keyboardTypeKey)
+    }
+
+    public static func textContentType(for key: String) -> UITextContentType? {
+        switch key {
+        case "email": return .emailAddress
+        case "password", "numberPassword": return .password
+        case "phone": return .telephoneNumber
+        default: return nil
+        }
+    }
 }
 
 public struct NativeAppTextField: View {
@@ -87,6 +100,10 @@ public struct NativeAppTextField: View {
         NativeAppTextFieldLogic.isSecure(keyboardTypeKey: keyboardTypeKey)
     }
 
+    private var isCredential: Bool {
+        NativeAppTextFieldLogic.isCredential(keyboardTypeKey: keyboardTypeKey)
+    }
+
     public var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             if !label.isEmpty {
@@ -112,6 +129,9 @@ public struct NativeAppTextField: View {
                     }
                 }
                 .keyboardType(NativeAppTextFieldLogic.keyboardType(for: keyboardTypeKey))
+                .textContentType(NativeAppTextFieldLogic.textContentType(for: keyboardTypeKey))
+                .textInputAutocapitalization(isCredential ? .never : nil)
+                .autocorrectionDisabled(isCredential)
                 .disabled(!enabled)
 
                 if let onTogglePasswordVisibility {

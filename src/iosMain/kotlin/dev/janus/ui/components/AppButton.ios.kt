@@ -24,6 +24,7 @@ actual fun AppButton(
     }
 
     UIKitViewController(
+        properties = NativeOverlayProperties,
         factory = {
             renderer.makeViewController(text, enabled, loading, loadingText, style, onClick)
         },

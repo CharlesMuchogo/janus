@@ -19,6 +19,7 @@ actual fun AppCheckBox(
     }
 
     UIKitViewController(
+        properties = NativeOverlayProperties,
         factory = { renderer.makeViewController(text, isSelected, onCheckChange) },
         modifier = modifier.fillMaxWidth(),
         update = { viewController -> renderer.update(viewController, text, isSelected, onCheckChange) },

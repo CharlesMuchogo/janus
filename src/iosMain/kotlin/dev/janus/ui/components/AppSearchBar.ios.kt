@@ -19,6 +19,7 @@ actual fun AppSearchBar(
     }
 
     UIKitViewController(
+        properties = NativeOverlayProperties,
         factory = { renderer.makeViewController(placeHolder, query, onSearch) },
         modifier = modifier.fillMaxWidth(),
         update = { viewController -> renderer.update(viewController, placeHolder, query, onSearch) },

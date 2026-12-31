@@ -27,7 +27,7 @@ Then add the dependency.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.CharlesMuchogo:janus:v1.0.0")
+            implementation("com.github.CharlesMuchogo:janus:v1.1.0")
         }
     }
 }
@@ -37,11 +37,11 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:v1.0.0")
+    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:v1.1.0")
 }
 ```
 
-Replace `v1.0.0` with the [latest tag](https://github.com/CharlesMuchogo/janus/tags).
+Replace `v1.1.0` with the [latest tag](https://github.com/CharlesMuchogo/janus/tags).
 
 ## Usage
 
@@ -103,33 +103,92 @@ shared UI under `example/src/commonMain`).
 
 ### Components
 
+Every leaf component is native on both platforms: Jetpack Compose (Material 3) on Android and
+SwiftUI on iOS.
+
+**Inputs**
+
 | Component | Description |
 |---|---|
 | `AppButton` | Button with `PRIMARY`/`SECONDARY`/`DESTRUCTIVE` styles and a built-in loading state (`loading`, `loadingText`). |
 | `AppTextField` | Text field with label, placeholder, error text, optional leading/trailing icon (`AppTextFieldIcon`), password visibility toggle, and keyboard/IME configuration. |
-| `AppCheckBox` | Labeled checkbox. |
+| `AppLargeTextField` | Multi-line text field with an optional character counter (`minCharacters`, `maxCharacters`). Input past the maximum is cut off. |
+| `AppCodeTextField` | OTP/PIN entry with one cell per character, in `BOX` or `CIRCLE` style, with optional `obscureText`. Input is limited to `length` and, for number keyboards, to digits only. Supports SMS code AutoFill on iOS. |
+| `AppKeyboard` | On-screen numeric keypad with a delete key. |
+| `AppDropDown` | Single-choice dropdown over any `List<T>`, labeled with `optionLabel`. |
 | `AppSearchBar` | Search input with a query string and `onSearch` callback. |
-| `AppBasicAlertDialog` | Simple alert dialog with a title, message, and confirm/dismiss actions. |
+| `AppCheckBox` | Labeled checkbox. |
+| `AppFilterChip` | Selectable filter chip. |
 
-`TextFieldState` (`dev.janus.ui.components`) is a small `data class` you can use to hold a text
-field's `text`, `isSelected`, and `error` together in one state object.
+**Display**
+
+| Component | Description |
+|---|---|
+| `AppTitle` | Heading in `LARGE`, `SECTION`, `GROUP` or `TOP_BAR` style, with an optional trailing action. |
+| `AppLabeledValue` | A small muted title above a bold value. |
+| `AppStatusBadge` | Pill-shaped status label, colored by `AppTone`, with an optional icon. |
+| `AppIconTile` | Rounded tile holding an `AppIcon`, colored by `AppTone`. |
+| `AppPromptCard` | Tappable call-to-action card with icon, title, subtitle, action label and an optional close button. |
+| `AppNumberedListItem` | Numbered list row with an optional delete action. |
+| `AppProgressCircle` | Progress ring (`progress` from 0 to 1) with a centered label. |
+| `AppCircularProgressIndicator` | Indeterminate spinner. |
+| `AppDivider` | Hairline divider with a start indent. |
+| `AppBackButton` | Back navigation button. |
+
+**Feedback and states**
+
+| Component | Description |
+|---|---|
+| `AppBasicAlertDialog` | Simple alert dialog with a title, message, and confirm/dismiss actions. |
+| `AppActionSheet` | List of actions (`AppSheetAction`). Shown as a Material bottom sheet on Android and a system action sheet on iOS. |
+| `AppImagePickerDialog` | Ready-made `AppActionSheet` with gallery, camera and an optional file option. |
+| `AppSnackbar` | Success or error toast. Shown while `message` is non-null and dismissed automatically after `durationMillis`. |
+| `AppListLoading` | Pulsing skeleton rows for list loading states. |
+| `AppEmptyScreen` | Empty state with icon, message and optional action. |
+| `AppErrorScreen` | Error state with icon, message and retry button. |
+
+**Shared types and Compose helpers**
+
+- `AppIcon` is a cross-platform icon set (a Material icon on Android, an SF Symbol on iOS).
+- `AppTone` is the semantic color: `ACCENT`, `SUCCESS`, `WARNING`, `CRITICAL` or `NEUTRAL`.
+- `TextFieldState` holds a field's `text`, `isSelected` and `error` together.
+- `AppCardGroup`, `AppCenteredColumn` and `AppShapes` are layout containers. They take composable
+  content, so they render with Compose on both platforms.
+- `Modifier.pressable` gives press-to-scale feedback, `Modifier.entrance` gives a staggered
+  fade-and-rise entrance, and `Modifier.removeRipple` gives a click with no ripple.
 
 ### iOS setup
 
-On iOS, each component is backed by an interface in `dev.janus.ui.components`
-(`AppButtonRenderer`, `AppTextFieldRenderer`, `AppCheckBoxRenderer`, `AppSearchBarRenderer`,
-`AppBasicAlertDialogRenderer`) that your app implements in Swift with real SwiftUI views, then
-registers on `NativeComponentRenderers` **before** any Janus composable is first used:
+On iOS, each native component is backed by a renderer interface in `dev.janus.ui.components`
+(e.g. `AppButtonRenderer`, `AppDropDownRenderer`) that your app implements in Swift. The SwiftUI
+views live in the `JanusUI` Swift package (`ios/JanusUI`). Add it to your Xcode project as a local
+or remote package.
 
-```kotlin
-NativeComponentRenderers.appButton = MySwiftAppButtonRenderer()
-NativeComponentRenderers.appTextField = MySwiftAppTextFieldRenderer()
-NativeComponentRenderers.appCheckBox = MySwiftAppCheckBoxRenderer()
-NativeComponentRenderers.appSearchBar = MySwiftAppSearchBarRenderer()
-NativeComponentRenderers.appBasicAlertDialog = MySwiftAppBasicAlertDialogRenderer()
+The fastest setup is to copy
+[`ios/Templates/JanusRendererProviders.swift`](ios/Templates/JanusRendererProviders.swift) into your
+app target, change `import ComposeApp` to the name of the Kotlin framework that exports janus-ui,
+and register every renderer at startup, **before** any Janus composable is first used:
+
+```swift
+@main
+struct iOSApp: App {
+    init() {
+        JanusRenderers.registerAll()
+    }
+    // ...
+}
 ```
 
-If a renderer isn't registered, the component falls back to a placeholder view on iOS.
+To export janus-ui to Swift, add it as an `api` dependency and `export` it from your framework:
+
+```kotlin
+iosTarget.binaries.framework {
+    baseName = "ComposeApp"
+    export("com.github.CharlesMuchogo:janus:v1.1.0")
+}
+```
+
+If a renderer isn't registered, the component shows a red placeholder on iOS instead of crashing.
 
 ## Building locally
 
