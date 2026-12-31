@@ -4,7 +4,20 @@ A Compose Multiplatform design system for Kotlin Multiplatform apps. On Android 
 Jetpack Compose; on iOS the same composable calls render real SwiftUI, via renderers your app
 registers at startup.
 
-Targets: `androidLibrary` (minSdk 24, compileSdk 37), `iosArm64`, `iosSimulatorArm64`.
+Targets: Android (minSdk 24), `iosArm64`, `iosSimulatorArm64`.
+
+Requirements for apps using it (from 1.3.0): Kotlin 2.5+, Compose Multiplatform 1.13+, and an Android
+`compileSdk` of 37.1 or later:
+
+```kotlin
+android {
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
+}
+```
+
+Apps that can't upgrade yet can stay on `1.2.2` (Kotlin 2.4, Compose Multiplatform 1.10+, compileSdk 37).
 
 ## Installation
 
@@ -27,7 +40,7 @@ Then add the dependency.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.CharlesMuchogo.janus:janus-ui:1.2.2")
+            implementation("com.github.CharlesMuchogo.janus:janus-ui:1.3.0")
         }
     }
 }
@@ -37,11 +50,11 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:1.2.2")
+    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:1.3.0")
 }
 ```
 
-Replace `1.2.2` with the [latest release](https://github.com/CharlesMuchogo/janus/releases). Versions are plain numbers; releases before 1.2.2 were tagged with a `v` prefix (e.g. `v1.2.0`).
+Replace `1.3.0` with the [latest release](https://github.com/CharlesMuchogo/janus/releases). Versions are plain numbers; releases before 1.2.2 were tagged with a `v` prefix (e.g. `v1.2.0`).
 
 ## Usage
 
@@ -186,7 +199,7 @@ To export janus-ui to Swift, add it as an `api` dependency and `export` it from 
 ```kotlin
 iosTarget.binaries.framework {
     baseName = "ComposeApp"
-    export("com.github.CharlesMuchogo.janus:janus-ui:1.2.2")
+    export("com.github.CharlesMuchogo.janus:janus-ui:1.3.0")
 }
 ```
 

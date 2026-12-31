@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -78,8 +79,9 @@ internal fun ComposePlatformDropDown(
                         unfocusedIndicatorColor = Color.Transparent,
                     ),
             )
-            ExposedDropdownMenu(
+            DropdownMenu(
                 expanded = expanded,
+                modifier = Modifier.exposedDropdownSize(),
                 containerColor = MaterialTheme.colorScheme.background,
                 onDismissRequest = { expanded = false },
             ) {

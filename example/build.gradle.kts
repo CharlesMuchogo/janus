@@ -7,10 +7,14 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val composeVersion = "1.13.0"
+
 kotlin {
-    androidLibrary {
+    android {
         namespace = "dev.janus.ui.example.shared"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) { minorApiLevel = 1 }
+        }
         minSdk = 24
 
         compilerOptions {
@@ -31,10 +35,10 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":"))
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.ui)
+            implementation("org.jetbrains.compose.runtime:runtime:$composeVersion")
+            implementation("org.jetbrains.compose.foundation:foundation:$composeVersion")
+            implementation("org.jetbrains.compose.material3:material3:$composeVersion")
+            implementation("org.jetbrains.compose.ui:ui:$composeVersion")
         }
     }
 }

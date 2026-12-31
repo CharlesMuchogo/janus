@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "dev.janus.ui.example"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "dev.janus.ui.example"
@@ -24,5 +26,5 @@ android {
 
 dependencies {
     implementation(project(":example"))
-    implementation("androidx.activity:activity-compose:1.11.0")
+    implementation("androidx.activity:activity-compose:1.13.1")
 }
