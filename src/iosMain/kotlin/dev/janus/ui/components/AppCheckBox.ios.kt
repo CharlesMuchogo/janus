@@ -19,9 +19,11 @@ actual fun AppCheckBox(
         return
     }
 
+    val alphaBinding = rememberNativeAlphaBinding()
+
     UIKitViewController(
         properties = NativeOverlayProperties,
-        factory = { renderer.makeViewController(text, isSelected, onCheckChange) },
+        factory = { alphaBinding.attach(renderer.makeViewController(text, isSelected, onCheckChange)) },
         modifier = modifier.fillMaxWidth(),
         update = { viewController -> renderer.update(viewController, text, isSelected, onCheckChange) },
     )

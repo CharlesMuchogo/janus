@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "dev.janus"
-version = "1.3.0"
+version = "1.3.1"
 
 val composeVersion = "1.13.0"
 

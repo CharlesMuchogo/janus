@@ -19,9 +19,11 @@ actual fun AppSearchBar(
         return
     }
 
+    val alphaBinding = rememberNativeAlphaBinding()
+
     UIKitViewController(
         properties = NativeOverlayProperties,
-        factory = { renderer.makeViewController(placeHolder, query, onSearch) },
+        factory = { alphaBinding.attach(renderer.makeViewController(placeHolder, query, onSearch)) },
         modifier = modifier.fillMaxWidth(),
         update = { viewController -> renderer.update(viewController, placeHolder, query, onSearch) },
     )

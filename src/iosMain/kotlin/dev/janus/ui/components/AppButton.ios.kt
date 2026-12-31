@@ -24,11 +24,11 @@ actual fun AppButton(
         return
     }
 
+    val alphaBinding = rememberNativeAlphaBinding()
+
     UIKitViewController(
         properties = NativeOverlayProperties,
-        factory = {
-            renderer.makeViewController(text, enabled, loading, loadingText, style, onClick)
-        },
+        factory = { alphaBinding.attach(renderer.makeViewController(text, enabled, loading, loadingText, style, onClick)) },
         modifier = modifier.fillMaxWidth().height(54.dp),
         update = { viewController ->
             renderer.update(viewController, text, enabled, loading, loadingText, style, onClick)

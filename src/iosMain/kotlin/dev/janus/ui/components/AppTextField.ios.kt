@@ -55,23 +55,26 @@ actual fun AppTextField(
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val availableWidth = maxWidth
+        val alphaBinding = rememberNativeAlphaBinding()
         UIKitViewController(
             properties = NativeOverlayProperties,
             factory = {
-                renderer.makeViewController(
-                    label,
-                    value,
-                    placeholder,
-                    error,
-                    singleLine,
-                    onValueChanged,
-                    keyboardTypeKey,
-                    passwordVisible,
-                    onTogglePasswordVisibility,
-                    enabled,
-                    required,
-                    leadingIcon,
-                    trailingIcon,
+                alphaBinding.attach(
+                    renderer.makeViewController(
+                        label,
+                        value,
+                        placeholder,
+                        error,
+                        singleLine,
+                        onValueChanged,
+                        keyboardTypeKey,
+                        passwordVisible,
+                        onTogglePasswordVisibility,
+                        enabled,
+                        required,
+                        leadingIcon,
+                        trailingIcon,
+                    ),
                 )
             },
             modifier = Modifier.fillMaxWidth().then(contentHeight?.let { Modifier.height(it) } ?: Modifier),
