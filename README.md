@@ -27,7 +27,7 @@ Then add the dependency.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.CharlesMuchogo.janus:janus-ui:1.2.2")
+            implementation("com.github.CharlesMuchogo.janus:janus-ui:1.2.3")
         }
     }
 }
@@ -37,11 +37,11 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:1.2.2")
+    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:1.2.3")
 }
 ```
 
-Replace `1.2.2` with the [latest release](https://github.com/CharlesMuchogo/janus/releases). Versions are plain numbers; releases before 1.2.2 were tagged with a `v` prefix (e.g. `v1.2.0`).
+Replace `1.2.3` with the [latest release](https://github.com/CharlesMuchogo/janus/releases). Versions are plain numbers; releases before 1.2.2 were tagged with a `v` prefix (e.g. `v1.2.0`).
 
 ## Usage
 
@@ -186,12 +186,30 @@ To export janus-ui to Swift, add it as an `api` dependency and `export` it from 
 ```kotlin
 iosTarget.binaries.framework {
     baseName = "ComposeApp"
-    export("com.github.CharlesMuchogo.janus:janus-ui:1.2.2")
+    export("com.github.CharlesMuchogo.janus:janus-ui:1.2.3")
 }
 ```
 
 If a renderer isn't registered, the component falls back to its Compose implementation and logs a warning once.
 This also lets headless Compose UI tests (`runComposeUiTest`) run on iOS.
+
+#### Navigation transitions
+
+Native views are drawn above Compose, so they don't fade with a Compose transition on their own. Without help, a
+screen that fades out during navigation leaves its native search bar, buttons and fields fully visible on top
+of the incoming screen. Wrap each navigation destination so its native views fade with it:
+
+```kotlin
+composable<ServicesPage> {
+    FadeNativeComponentsWithTransition {
+        ServicesRoot(animatedVisibilityScope = this@composable)
+    }
+}
+```
+
+`FadeNativeComponentsWithTransition` works in any `AnimatedVisibilityScope` (navigation destinations,
+`AnimatedVisibility`, `AnimatedContent`). For custom cases, provide `LocalNativeComponentAlpha` yourself.
+It has no effect on Android.
 
 ## Building locally
 

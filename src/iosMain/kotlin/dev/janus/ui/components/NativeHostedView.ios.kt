@@ -48,10 +48,12 @@ internal fun NativeHostedView(
     factory: () -> UIViewController,
     update: (UIViewController) -> Unit,
 ) {
+    val alphaBinding = rememberNativeAlphaBinding()
+
     if (sizing == NativeSizing.FILL) {
         UIKitViewController(
             properties = NativeOverlayProperties,
-            factory = factory,
+            factory = { alphaBinding.attach(factory()) },
             modifier = modifier,
             update = update,
         )
@@ -69,7 +71,7 @@ internal fun NativeHostedView(
             } ?: if (fitsHeightOnly) Modifier.fillMaxWidth() else Modifier
         UIKitViewController(
             properties = NativeOverlayProperties,
-            factory = factory,
+            factory = { alphaBinding.attach(factory()) },
             modifier = sizeModifier,
             update = { viewController ->
                 update(viewController)
