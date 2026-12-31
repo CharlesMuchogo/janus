@@ -10,3 +10,5 @@ local.properties
 ios/JanusUI/.build/
 ios/JanusUI/.swiftpm/
 DerivedData/
+.build/
+.swiftpm/

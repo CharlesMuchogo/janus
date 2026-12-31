@@ -12,11 +12,13 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "JanusUI"
+            name: "JanusUI",
+            path: "ios/JanusUI/Sources/JanusUI"
         ),
         .testTarget(
             name: "JanusUITests",
-            dependencies: ["JanusUI"]
+            dependencies: ["JanusUI"],
+            path: "ios/JanusUI/Tests/JanusUITests"
         ),
     ]
 )

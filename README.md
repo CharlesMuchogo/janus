@@ -27,7 +27,7 @@ Then add the dependency.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.CharlesMuchogo:janus:v1.2.0")
+            implementation("com.github.CharlesMuchogo:janus:v1.2.1")
         }
     }
 }
@@ -37,11 +37,11 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:v1.2.0")
+    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:v1.2.1")
 }
 ```
 
-Replace `v1.2.0` with the [latest tag](https://github.com/CharlesMuchogo/janus/tags).
+Replace `v1.2.1` with the [latest tag](https://github.com/CharlesMuchogo/janus/tags).
 
 ## Usage
 
@@ -161,8 +161,10 @@ SwiftUI on iOS.
 
 On iOS, each native component is backed by a renderer interface in `dev.janus.ui.components`
 (e.g. `AppButtonRenderer`, `AppDropDownRenderer`) that your app implements in Swift. The SwiftUI
-views live in the `JanusUI` Swift package (`ios/JanusUI`). Add it to your Xcode project as a local
-or remote package.
+views live in the `JanusUI` Swift package. Add it in Xcode with **File > Add Package Dependencies…**
+using `https://github.com/CharlesMuchogo/janus.git`, pick the same version as your Gradle dependency, and
+link the `JanusUI` product to your app target. Keep the two versions in sync: the renderer interfaces
+come from the Kotlin library and the SwiftUI views from the Swift package.
 
 The fastest setup is to copy
 [`ios/Templates/JanusRendererProviders.swift`](ios/Templates/JanusRendererProviders.swift) into your
@@ -184,7 +186,7 @@ To export janus-ui to Swift, add it as an `api` dependency and `export` it from 
 ```kotlin
 iosTarget.binaries.framework {
     baseName = "ComposeApp"
-    export("com.github.CharlesMuchogo:janus:v1.2.0")
+    export("com.github.CharlesMuchogo:janus:v1.2.1")
 }
 ```
 
