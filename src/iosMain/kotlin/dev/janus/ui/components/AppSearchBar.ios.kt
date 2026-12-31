@@ -14,7 +14,8 @@ actual fun AppSearchBar(
 ) {
     val renderer = NativeComponentRenderers.appSearchBar
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppSearchBar")
+        warnMissingRenderer("AppSearchBar")
+        ComposeAppSearchBar(modifier = modifier, placeHolder = placeHolder, query = query, onSearch = onSearch)
         return
     }
 

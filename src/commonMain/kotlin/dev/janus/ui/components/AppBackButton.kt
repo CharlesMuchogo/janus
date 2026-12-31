@@ -7,5 +7,6 @@ import androidx.compose.ui.Modifier
 expect fun AppBackButton(
     modifier: Modifier = Modifier,
     contentDescription: String = "Back",
+    inverted: Boolean = false,
     onClick: () -> Unit,
 )

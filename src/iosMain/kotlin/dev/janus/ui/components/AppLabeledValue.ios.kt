@@ -11,7 +11,8 @@ actual fun AppLabeledValue(
 ) {
     val renderer = NativeComponentRenderers.appLabeledValue
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppLabeledValue")
+        warnMissingRenderer("AppLabeledValue")
+        ComposeAppLabeledValue(modifier = modifier, title = title, text = text)
         return
     }
 

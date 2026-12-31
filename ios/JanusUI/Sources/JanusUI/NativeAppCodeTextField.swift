@@ -21,6 +21,7 @@ public struct NativeAppCodeTextField: View {
     let value: String
     let length: Int
     let enabled: Bool
+    let readOnly: Bool
     let obscureText: Bool
     let circular: Bool
     let numeric: Bool
@@ -32,6 +33,7 @@ public struct NativeAppCodeTextField: View {
         value: String,
         length: Int,
         enabled: Bool,
+        readOnly: Bool = false,
         obscureText: Bool,
         circular: Bool,
         numeric: Bool,
@@ -40,6 +42,7 @@ public struct NativeAppCodeTextField: View {
         self.value = value
         self.length = length
         self.enabled = enabled
+        self.readOnly = readOnly
         self.obscureText = obscureText
         self.circular = circular
         self.numeric = numeric
@@ -51,7 +54,7 @@ public struct NativeAppCodeTextField: View {
     }
 
     public var body: some View {
-        let activeIndex = NativeAppCodeTextFieldLogic.activeIndex(value: value, length: length)
+        let activeIndex = readOnly ? nil : NativeAppCodeTextFieldLogic.activeIndex(value: value, length: length)
         let side = NativeAppCodeTextFieldLogic.cellSide(circular: circular)
 
         HStack(spacing: 8) {
@@ -76,23 +79,25 @@ public struct NativeAppCodeTextField: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 4)
-        .background(
-            TextField("", text: binding)
-                .keyboardType(numeric ? .numberPad : .default)
-                .textContentType(obscureText ? nil : .oneTimeCode)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled(true)
-                .focused($focused)
-                .disabled(!enabled)
-                .frame(width: 1, height: 1)
-                .opacity(0.01)
-                .accessibilityHidden(true)
-        )
+        .background(alignment: .center) {
+            if !readOnly {
+                TextField("", text: binding)
+                    .keyboardType(numeric ? .numberPad : .default)
+                    .textContentType(obscureText ? nil : .oneTimeCode)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled(true)
+                    .focused($focused)
+                    .disabled(!enabled)
+                    .frame(width: 1, height: 1)
+                    .opacity(0.01)
+                    .accessibilityHidden(true)
+            }
+        }
         .contentShape(Rectangle())
-        .onTapGesture { if enabled { focused = true } }
+        .onTapGesture { if enabled && !readOnly { focused = true } }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Code, \(value.count) of \(length) entered")
-        .opacity(enabled ? 1 : 0.5)
+        .opacity(enabled || readOnly ? 1 : 0.5)
     }
 
     private var cellShape: AnyShape {

@@ -12,7 +12,8 @@ actual fun AppFilterChip(
 ) {
     val renderer = NativeComponentRenderers.appFilterChip
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppFilterChip")
+        warnMissingRenderer("AppFilterChip")
+        ComposeAppFilterChip(modifier = modifier, text = text, isSelected = isSelected, onClick = onClick)
         return
     }
 

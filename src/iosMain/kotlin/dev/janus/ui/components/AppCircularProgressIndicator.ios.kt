@@ -12,7 +12,8 @@ actual fun AppCircularProgressIndicator(
 ) {
     val renderer = NativeComponentRenderers.appCircularProgressIndicator
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppCircularProgressIndicator")
+        warnMissingRenderer("AppCircularProgressIndicator")
+        ComposeAppCircularProgressIndicator(modifier = modifier, size = size)
         return
     }
 

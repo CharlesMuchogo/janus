@@ -13,7 +13,8 @@ actual fun AppTitle(
 ) {
     val renderer = NativeComponentRenderers.appTitle
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppTitle")
+        warnMissingRenderer("AppTitle")
+        ComposeAppTitle(text = text, modifier = modifier, style = style, actionLabel = actionLabel, onAction = onAction)
         return
     }
 

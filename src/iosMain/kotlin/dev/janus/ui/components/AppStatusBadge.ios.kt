@@ -12,7 +12,8 @@ actual fun AppStatusBadge(
 ) {
     val renderer = NativeComponentRenderers.appStatusBadge
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppStatusBadge")
+        warnMissingRenderer("AppStatusBadge")
+        ComposeAppStatusBadge(text = text, modifier = modifier, tone = tone, icon = icon)
         return
     }
 

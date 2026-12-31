@@ -16,7 +16,8 @@ actual fun AppActionSheet(
 ) {
     val renderer = NativeComponentRenderers.appActionSheet
     if (renderer == null) {
-        MissingRendererPlaceholder(Modifier, "AppActionSheet")
+        warnMissingRenderer("AppActionSheet")
+        ComposeAppActionSheet(title = title, actions = actions, onDismiss = onDismiss, message = message, cancelLabel = cancelLabel)
         return
     }
 

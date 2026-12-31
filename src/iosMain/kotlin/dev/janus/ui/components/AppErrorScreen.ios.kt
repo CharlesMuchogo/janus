@@ -13,7 +13,8 @@ actual fun AppErrorScreen(
 ) {
     val renderer = NativeComponentRenderers.appErrorScreen
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppErrorScreen")
+        warnMissingRenderer("AppErrorScreen")
+        ComposeAppErrorScreen(modifier = modifier, message = message, retryLabel = retryLabel, icon = icon, onRetry = onRetry)
         return
     }
 

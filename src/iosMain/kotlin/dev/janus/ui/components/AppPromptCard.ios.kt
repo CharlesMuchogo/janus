@@ -16,7 +16,8 @@ actual fun AppPromptCard(
 ) {
     val renderer = NativeComponentRenderers.appPromptCard
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppPromptCard")
+        warnMissingRenderer("AppPromptCard")
+        ComposeAppPromptCard(title = title, subtitle = subtitle, actionLabel = actionLabel, modifier = modifier, icon = icon, tone = tone, onClose = onClose, onClick = onClick)
         return
     }
 

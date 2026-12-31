@@ -16,7 +16,8 @@ internal actual fun PlatformSnackbar(
 ) {
     val renderer = NativeComponentRenderers.appSnackbar
     if (renderer == null) {
-        if (message != null) MissingRendererPlaceholder(modifier, "AppSnackbar")
+        warnMissingRenderer("AppSnackbar")
+        ComposePlatformSnackbar(message = message, isError = isError, alignBottom = alignBottom, onDismiss = onDismiss, modifier = modifier)
         return
     }
 

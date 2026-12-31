@@ -16,7 +16,8 @@ internal actual fun PlatformDropDown(
 ) {
     val renderer = NativeComponentRenderers.appDropDown
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppDropDown")
+        warnMissingRenderer("AppDropDown")
+        ComposePlatformDropDown(modifier = modifier, label = label, optionLabels = optionLabels, selectedText = selectedText, hasSelection = hasSelection, error = error, placeholder = placeholder, onOptionSelected = onOptionSelected)
         return
     }
 

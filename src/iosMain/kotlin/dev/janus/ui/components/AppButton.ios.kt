@@ -19,7 +19,8 @@ actual fun AppButton(
 ) {
     val renderer = NativeComponentRenderers.appButton
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppButton")
+        warnMissingRenderer("AppButton")
+        ComposeAppButton(text = text, enabled = enabled, loading = loading, loadingText = loadingText, style = style, modifier = modifier, onClick = onClick)
         return
     }
 

@@ -12,7 +12,8 @@ actual fun AppKeyboard(
 ) {
     val renderer = NativeComponentRenderers.appKeyboard
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppKeyboard")
+        warnMissingRenderer("AppKeyboard")
+        ComposeAppKeyboard(modifier = modifier, enabled = enabled, onClick = onClick, onDelete = onDelete)
         return
     }
 

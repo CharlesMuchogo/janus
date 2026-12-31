@@ -27,7 +27,7 @@ Then add the dependency.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.CharlesMuchogo:janus:v1.1.0")
+            implementation("com.github.CharlesMuchogo:janus:v1.2.0")
         }
     }
 }
@@ -37,11 +37,11 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:v1.1.0")
+    implementation("com.github.CharlesMuchogo.janus:janus-ui-android:v1.2.0")
 }
 ```
 
-Replace `v1.1.0` with the [latest tag](https://github.com/CharlesMuchogo/janus/tags).
+Replace `v1.2.0` with the [latest tag](https://github.com/CharlesMuchogo/janus/tags).
 
 ## Usage
 
@@ -113,7 +113,7 @@ SwiftUI on iOS.
 | `AppButton` | Button with `PRIMARY`/`SECONDARY`/`DESTRUCTIVE` styles and a built-in loading state (`loading`, `loadingText`). |
 | `AppTextField` | Text field with label, placeholder, error text, optional leading/trailing icon (`AppTextFieldIcon`), password visibility toggle, and keyboard/IME configuration. |
 | `AppLargeTextField` | Multi-line text field with an optional character counter (`minCharacters`, `maxCharacters`). Input past the maximum is cut off. |
-| `AppCodeTextField` | OTP/PIN entry with one cell per character, in `BOX` or `CIRCLE` style, with optional `obscureText`. Input is limited to `length` and, for number keyboards, to digits only. Supports SMS code AutoFill on iOS. |
+| `AppCodeTextField` | OTP/PIN entry with one cell per character, in `BOX` or `CIRCLE` style, with optional `obscureText`. Input is limited to `length` and, for number keyboards, to digits only. Supports SMS code AutoFill on iOS. Set `readOnly` for display-only entry driven by `AppKeyboard`. |
 | `AppKeyboard` | On-screen numeric keypad with a delete key. |
 | `AppDropDown` | Single-choice dropdown over any `List<T>`, labeled with `optionLabel`. |
 | `AppSearchBar` | Search input with a query string and `onSearch` callback. |
@@ -127,13 +127,13 @@ SwiftUI on iOS.
 | `AppTitle` | Heading in `LARGE`, `SECTION`, `GROUP` or `TOP_BAR` style, with an optional trailing action. |
 | `AppLabeledValue` | A small muted title above a bold value. |
 | `AppStatusBadge` | Pill-shaped status label, colored by `AppTone`, with an optional icon. |
-| `AppIconTile` | Rounded tile holding an `AppIcon`, colored by `AppTone`. |
+| `AppIconTile` | Rounded or `circular` tile holding an `AppIcon`, colored by `AppTone`. |
 | `AppPromptCard` | Tappable call-to-action card with icon, title, subtitle, action label and an optional close button. |
 | `AppNumberedListItem` | Numbered list row with an optional delete action. |
 | `AppProgressCircle` | Progress ring (`progress` from 0 to 1) with a centered label. |
 | `AppCircularProgressIndicator` | Indeterminate spinner. |
 | `AppDivider` | Hairline divider with a start indent. |
-| `AppBackButton` | Back navigation button. |
+| `AppBackButton` | Back navigation button. Set `inverted` for a white icon over images or camera views. |
 
 **Feedback and states**
 
@@ -144,7 +144,7 @@ SwiftUI on iOS.
 | `AppImagePickerDialog` | Ready-made `AppActionSheet` with gallery, camera and an optional file option. |
 | `AppSnackbar` | Success or error toast. Shown while `message` is non-null and dismissed automatically after `durationMillis`. |
 | `AppListLoading` | Pulsing skeleton rows for list loading states. |
-| `AppEmptyScreen` | Empty state with icon, message and optional action. |
+| `AppEmptyScreen` | Empty or success state with icon, message and optional action. A non-neutral `tone` colors the icon. |
 | `AppErrorScreen` | Error state with icon, message and retry button. |
 
 **Shared types and Compose helpers**
@@ -184,11 +184,12 @@ To export janus-ui to Swift, add it as an `api` dependency and `export` it from 
 ```kotlin
 iosTarget.binaries.framework {
     baseName = "ComposeApp"
-    export("com.github.CharlesMuchogo:janus:v1.1.0")
+    export("com.github.CharlesMuchogo:janus:v1.2.0")
 }
 ```
 
-If a renderer isn't registered, the component shows a red placeholder on iOS instead of crashing.
+If a renderer isn't registered, the component falls back to its Compose implementation and logs a warning once.
+This also lets headless Compose UI tests (`runComposeUiTest`) run on iOS.
 
 ## Building locally
 

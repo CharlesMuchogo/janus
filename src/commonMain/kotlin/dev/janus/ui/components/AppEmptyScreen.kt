@@ -9,6 +9,7 @@ expect fun AppEmptyScreen(
     modifier: Modifier = Modifier.fillMaxSize(),
     message: String = "Empty. Come back later",
     icon: AppIcon = AppIcon.WALLET,
+    tone: AppTone = AppTone.NEUTRAL,
     actionLabel: String? = null,
     onAction: () -> Unit = {},
 )

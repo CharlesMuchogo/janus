@@ -15,7 +15,8 @@ actual fun AppDivider(
 ) {
     val renderer = NativeComponentRenderers.appDivider
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppDivider")
+        warnMissingRenderer("AppDivider")
+        ComposeAppDivider(modifier = modifier, startIndent = startIndent)
         return
     }
 

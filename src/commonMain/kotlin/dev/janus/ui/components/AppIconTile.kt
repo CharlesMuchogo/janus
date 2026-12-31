@@ -10,6 +10,7 @@ expect fun AppIconTile(
     icon: AppIcon,
     modifier: Modifier = Modifier,
     tone: AppTone = AppTone.ACCENT,
+    circular: Boolean = false,
     size: Dp = 40.dp,
     contentDescription: String? = null,
 )

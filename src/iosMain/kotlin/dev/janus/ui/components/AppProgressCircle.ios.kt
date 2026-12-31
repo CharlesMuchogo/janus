@@ -16,7 +16,8 @@ internal actual fun PlatformProgressCircle(
 ) {
     val renderer = NativeComponentRenderers.appProgressCircle
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppProgressCircle")
+        warnMissingRenderer("AppProgressCircle")
+        ComposePlatformProgressCircle(label = label, progress = progress, modifier = modifier, size = size, strokeWidth = strokeWidth, onClick = onClick)
         return
     }
 

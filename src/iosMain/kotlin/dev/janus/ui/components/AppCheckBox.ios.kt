@@ -14,7 +14,8 @@ actual fun AppCheckBox(
 ) {
     val renderer = NativeComponentRenderers.appCheckBox
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppCheckBox")
+        warnMissingRenderer("AppCheckBox")
+        ComposeAppCheckBox(modifier = modifier, text = text, isSelected = isSelected, onCheckChange = onCheckChange)
         return
     }
 

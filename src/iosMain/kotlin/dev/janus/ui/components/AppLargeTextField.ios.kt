@@ -18,7 +18,8 @@ internal actual fun PlatformLargeTextField(
 ) {
     val renderer = NativeComponentRenderers.appLargeTextField
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppLargeTextField")
+        warnMissingRenderer("AppLargeTextField")
+        ComposePlatformLargeTextField(value = value, placeholder = placeholder, onValueChange = onValueChange, modifier = modifier, label = label, error = error, required = required, enabled = enabled, minLines = minLines, counter = counter)
         return
     }
 

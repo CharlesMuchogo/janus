@@ -10,7 +10,8 @@ actual fun AppListLoading(
 ) {
     val renderer = NativeComponentRenderers.appListLoading
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppListLoading")
+        warnMissingRenderer("AppListLoading")
+        ComposeAppListLoading(modifier = modifier, rows = rows)
         return
     }
 

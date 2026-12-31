@@ -45,7 +45,8 @@ actual fun AppTextField(
 ) {
     val renderer = NativeComponentRenderers.appTextField
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppTextField")
+        warnMissingRenderer("AppTextField")
+        ComposeAppTextField(label = label, value = value, placeholder = placeholder, error = error, singleLine = singleLine, onValueChanged = onValueChanged, keyboardType = keyboardType, passwordVisible = passwordVisible, onTogglePasswordVisibility = onTogglePasswordVisibility, enabled = enabled, required = required, imeAction = imeAction, modifier = modifier, leadingIcon = leadingIcon, trailingIcon = trailingIcon)
         return
     }
 

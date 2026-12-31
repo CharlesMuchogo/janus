@@ -9,18 +9,20 @@ import androidx.compose.ui.unit.dp
 actual fun AppBackButton(
     modifier: Modifier,
     contentDescription: String,
+    inverted: Boolean,
     onClick: () -> Unit,
 ) {
     val renderer = NativeComponentRenderers.appBackButton
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppBackButton")
+        warnMissingRenderer("AppBackButton")
+        ComposeAppBackButton(modifier = modifier, contentDescription = contentDescription, inverted = inverted, onClick = onClick)
         return
     }
 
     NativeHostedView(
         modifier = modifier.size(44.dp),
         sizing = NativeSizing.FILL,
-        factory = { renderer.makeViewController(contentDescription, onClick) },
-        update = { viewController -> renderer.update(viewController, contentDescription, onClick) },
+        factory = { renderer.makeViewController(contentDescription, inverted, onClick) },
+        update = { viewController -> renderer.update(viewController, contentDescription, inverted, onClick) },
     )
 }

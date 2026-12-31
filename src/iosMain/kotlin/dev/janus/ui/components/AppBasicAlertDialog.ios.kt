@@ -15,7 +15,8 @@ actual fun AppBasicAlertDialog(
 ) {
     val renderer = NativeComponentRenderers.appBasicAlertDialog
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppBasicAlertDialog")
+        warnMissingRenderer("AppBasicAlertDialog")
+        ComposeAppBasicAlertDialog(modifier = modifier, onDismiss = onDismiss, title = title, message = message, confirmLabel = confirmLabel, onConfirm = onConfirm)
         return
     }
 

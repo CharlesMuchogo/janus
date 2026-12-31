@@ -10,6 +10,7 @@ internal actual fun PlatformCodeTextField(
     length: Int,
     modifier: Modifier,
     enabled: Boolean,
+    readOnly: Boolean,
     obscureText: Boolean,
     style: AppCodeTextFieldStyle,
     keyboardType: KeyboardType,
@@ -17,7 +18,8 @@ internal actual fun PlatformCodeTextField(
 ) {
     val renderer = NativeComponentRenderers.appCodeTextField
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppCodeTextField")
+        warnMissingRenderer("AppCodeTextField")
+        ComposePlatformCodeTextField(value = value, length = length, modifier = modifier, enabled = enabled, readOnly = readOnly, obscureText = obscureText, style = style, keyboardType = keyboardType, onValueChange = onValueChange)
         return
     }
 
@@ -26,9 +28,9 @@ internal actual fun PlatformCodeTextField(
     NativeHostedView(
         modifier = modifier,
         sizing = NativeSizing.FIT_HEIGHT,
-        factory = { renderer.makeViewController(value, length, enabled, obscureText, circular, numeric, onValueChange) },
+        factory = { renderer.makeViewController(value, length, enabled, readOnly, obscureText, circular, numeric, onValueChange) },
         update = { viewController ->
-            renderer.update(viewController, value, length, enabled, obscureText, circular, numeric, onValueChange)
+            renderer.update(viewController, value, length, enabled, readOnly, obscureText, circular, numeric, onValueChange)
         },
     )
 }

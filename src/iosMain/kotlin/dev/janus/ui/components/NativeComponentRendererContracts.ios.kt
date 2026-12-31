@@ -33,6 +33,7 @@ interface AppEmptyScreenRenderer {
     fun makeViewController(
         message: String,
         iconName: String,
+        tone: String,
         actionLabel: String?,
         onAction: () -> Unit,
     ): UIViewController
@@ -41,6 +42,7 @@ interface AppEmptyScreenRenderer {
         viewController: UIViewController,
         message: String,
         iconName: String,
+        tone: String,
         actionLabel: String?,
         onAction: () -> Unit,
     )
@@ -107,6 +109,7 @@ interface AppCodeTextFieldRenderer {
         value: String,
         length: Int,
         enabled: Boolean,
+        readOnly: Boolean,
         obscureText: Boolean,
         circular: Boolean,
         numeric: Boolean,
@@ -118,6 +121,7 @@ interface AppCodeTextFieldRenderer {
         value: String,
         length: Int,
         enabled: Boolean,
+        readOnly: Boolean,
         obscureText: Boolean,
         circular: Boolean,
         numeric: Boolean,
@@ -141,12 +145,14 @@ interface AppLabeledValueRenderer {
 interface AppBackButtonRenderer {
     fun makeViewController(
         contentDescription: String,
+        inverted: Boolean,
         onClick: () -> Unit,
     ): UIViewController
 
     fun update(
         viewController: UIViewController,
         contentDescription: String,
+        inverted: Boolean,
         onClick: () -> Unit,
     )
 }
@@ -237,6 +243,7 @@ interface AppIconTileRenderer {
     fun makeViewController(
         iconName: String,
         tone: String,
+        circular: Boolean,
         contentDescription: String?,
     ): UIViewController
 
@@ -244,6 +251,7 @@ interface AppIconTileRenderer {
         viewController: UIViewController,
         iconName: String,
         tone: String,
+        circular: Boolean,
         contentDescription: String?,
     )
 }

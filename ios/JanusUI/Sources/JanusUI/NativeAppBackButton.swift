@@ -2,10 +2,12 @@ import SwiftUI
 
 public struct NativeAppBackButton: View {
     let contentDescription: String
+    let inverted: Bool
     let onClick: () -> Void
 
-    public init(contentDescription: String, onClick: @escaping () -> Void) {
+    public init(contentDescription: String, inverted: Bool = false, onClick: @escaping () -> Void) {
         self.contentDescription = contentDescription
+        self.inverted = inverted
         self.onClick = onClick
     }
 
@@ -16,7 +18,7 @@ public struct NativeAppBackButton: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
         }
-        .foregroundColor(.primary)
+        .foregroundColor(inverted ? .white : .primary)
         .accessibilityLabel(contentDescription)
     }
 }

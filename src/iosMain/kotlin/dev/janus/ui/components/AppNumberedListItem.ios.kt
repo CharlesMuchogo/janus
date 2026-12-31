@@ -14,7 +14,8 @@ actual fun AppNumberedListItem(
 ) {
     val renderer = NativeComponentRenderers.appNumberedListItem
     if (renderer == null) {
-        MissingRendererPlaceholder(modifier, "AppNumberedListItem")
+        warnMissingRenderer("AppNumberedListItem")
+        ComposeAppNumberedListItem(modifier = modifier, index = index, text = text, isNumbered = isNumbered, onClick = onClick, onDelete = onDelete)
         return
     }
 
